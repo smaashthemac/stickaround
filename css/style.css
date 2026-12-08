@@ -390,7 +390,9 @@ em { font-style: italic; font-synthesis: style; }
   .reviews .carousel-item { flex-basis: 92vw; padding: 36px; }
   .reviews .quote { font-size: 18.16px; }
   .reviews .reviewer { font-size: 14.92px; }
-  .reviews .arrows { gap: 10px; margin-top: 16px; }
+  .reviews .arrows { gap: 19px; margin-top: 23px; }
+  .reviews .arrow { width: 40px; height: 40px; }
+  .reviews .arrow svg { width: 20px; height: 20px; stroke-width: 3.2; }
   .reviews { border-bottom: 0; }
   .contact { padding: 89px 0 37px; position: relative; }
   .contact::before { content: ""; position: absolute; top: 30px; left: var(--pad); right: var(--pad); height: 1px; background: var(--ink); }
