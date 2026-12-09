@@ -94,3 +94,21 @@ After any form change, send yourself a test submission to make sure it arrives.
 ## Change the thank-you or error message
 
 Both are in the same page file as the form. Search for `form-thanks` (the message shown after sending) or `form-error` (the message shown if sending fails) and edit the words inside.
+
+## Where everything lives
+
+| What | Where | Notes |
+|---|---|---|
+| Website code | GitHub: smaashthemac/stickaround | Edits here publish automatically |
+| Website hosting | Cloudflare → Workers & Pages → stickaround | Serves stickaroundnow.com and www.stickaroundnow.com |
+| DNS records | Cloudflare → stickaroundnow.com → DNS | Moved from Squarespace; Squarespace's old DNS page no longer applies |
+| Domain registration and renewal | Squarespace → Domains | Keep auto-renew on |
+| Email (hello@) | Google Workspace, billed by Google | MX records point to Google |
+| Forms | Formspree | Contact form `xbgylnke`, booking form `mnpvnezk` |
+| Newsletter and sequences | MailerLite | Its DNS records are kept in Cloudflare |
+
+Email authentication is set up with three DNS records in Cloudflare. Leave them as they are unless you add another service that sends email for you:
+
+- **SPF** (TXT on the main domain): `v=spf1 include:_spf.google.com include:_spf.mlsend.com ~all`. If a new email service asks you to add an SPF record, add its `include:` to this same record, because a domain can have only one SPF record.
+- **DKIM** (TXT `google._domainkey` for Google, CNAME `litesrv._domainkey` for MailerLite)
+- **DMARC** (TXT `_dmarc`): `v=DMARC1; p=none`
