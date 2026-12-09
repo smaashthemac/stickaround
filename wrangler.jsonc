@@ -1,0 +1,13 @@
+// Cloudflare settings for this site. You shouldn't need to change this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stickaround",
+  "compatibility_date": "2026-12-07",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
