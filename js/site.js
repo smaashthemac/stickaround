@@ -97,3 +97,25 @@
     window.addEventListener('resize', layout);
   }
 })();
+
+/* Scroll animations: fade things up as they come into view.
+   The matching CSS is at the bottom of css/style.css. */
+(function () {
+  var root = document.documentElement;
+  window.__rv = true;
+  if (!root.classList.contains('anim')) return;
+  var SEL = 'main :is(h1, h2, h3, h4, p, ul, img, .btn-wrap, .carousel, .accordion, form, .addon, .arrows):not(.carousel *, .accordion *, form *, .addon *, .form-thanks, .form-thanks *, .ticker *)';
+  var els;
+  try { els = document.querySelectorAll(SEL); } catch (e) { root.classList.remove('anim'); return; }
+  if (!('IntersectionObserver' in window)) { root.classList.remove('anim'); return; }
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = Math.min(n++ * 90, 450) + 'ms';
+      e.target.classList.add('rv-in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
