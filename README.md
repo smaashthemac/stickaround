@@ -1,6 +1,6 @@
 # Stick Around website
 
-This is the whole website: plain files, with no Squarespace and no monthly fee. When you change a file on GitHub, Cloudflare Pages republishes the site automatically, usually within a minute or two.
+This is the whole website: plain files, with no Squarespace and no monthly fee. When you change a file on GitHub, Cloudflare republishes the site automatically, usually within a minute or two.
 
 ## What's in this folder
 
@@ -14,6 +14,7 @@ This is the whole website: plain files, with no Squarespace and no monthly fee. 
 | `js/` | Small scripts for the menu, carousels, FAQ dropdowns, gallery, and forms |
 | `fonts/`, `fonts.css` | The Syne and Trocchi fonts |
 | `_redirects` | Sends old addresses (like /home) to the right page |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare settings; leave these alone |
 
 You will normally only touch the `.html` files and the `images/` folder.
 
