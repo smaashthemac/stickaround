@@ -79,7 +79,7 @@ em { font-style: italic; font-synthesis: style; }
 }
 /* Beige buttons flip to black with beige text on hover */
 .btn:hover { background: var(--ink); color: var(--cream); }
-.btn-dark:hover { opacity: .8; }
+.btn-dark:hover { background: var(--cream); color: var(--ink); border-color: var(--ink); }
 .btn-dark {
   background: var(--ink);
   color: var(--cream);
@@ -452,7 +452,7 @@ em { font-style: italic; font-synthesis: style; }
 .addons-title { padding: 55px var(--pad) 63px; }
 /* On the green Add-Ons page the header button is light, like the old site */
 .page-add-ons .header-right .btn-dark { background: var(--cream); color: var(--ink); border-color: var(--ink); }
-.page-add-ons .header-right .btn-dark:hover { background: var(--ink); color: var(--cream); opacity: 1; }
+.page-add-ons .header-right .btn-dark:hover { background: var(--ink); color: var(--cream); }
 .addons-title h2 + h2 { margin-top: 19px; }
 .addons h4 { margin-bottom: 32px; }
 @media (max-width: 767px) {
